@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Virtual Campus 3D</title>
+  <script type="module" crossorigin src="/assets/index-CHsZ1LMV.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-WQmCvXyd.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-box">
+      <h2>Memuat Lingkungan Kampus...</h2>
+      <div class="progress-bar">
+        <div id="progress-fill"></div>
+      </div>
+      <p id="loading-text">0%</p>
+    </div>
+  </div>
+
+  <!-- HUD & Info Gedung -->
+  <div id="hud">
+    <div class="controls-hint">
+      <strong>Kontrol:</strong> W A S D untuk jalan | Space untuk lompat | Shift untuk lari | E untuk menyapa NPC | Esc untuk menutup percakapan | Drag Mouse untuk putar kamera
+    </div>
+
+    <div id="building-popup" class="hidden">
+      <h3 id="building-title">Nama Gedung</h3>
+      <p id="building-desc">Deskripsi gedung kampus akan muncul di sini.</p>
+    </div>
+
+    <div id="npc-prompt" class="npc-prompt hidden" aria-live="polite">
+      <span id="npc-prompt-text">E - Sapa NPC</span>
+    </div>
+
+    <div id="npc-speech-bubble" class="npc-speech-bubble hidden" aria-live="polite">
+      <span id="npc-speech-text"></span>
+    </div>
+
+    <section id="conversation-panel" class="conversation-panel hidden" role="dialog" aria-modal="false" aria-labelledby="conversation-name">
+      <div class="conversation-header">
+        <div>
+          <span class="conversation-kicker">NPC KAMPUS</span>
+          <h3 id="conversation-name">Nama NPC</h3>
+          <p id="conversation-role">Mahasiswa</p>
+        </div>
+        <button id="conversation-close" type="button">Tutup <span>Esc</span></button>
+      </div>
+      <div id="conversation-messages" class="conversation-messages" aria-live="polite"></div>
+      <form id="conversation-form" class="conversation-form">
+        <input id="conversation-input" type="text" autocomplete="off" placeholder="Tanyakan apa saja tentang kampus..." aria-label="Pertanyaan untuk NPC" />
+        <button type="submit">Kirim</button>
+      </form>
+      <p class="conversation-hint">Karakter berhenti selama percakapan - Esc untuk kembali berjalan</p>
+    </section>
+  </div>
+
+  <div id="mobile-controls" class="mobile-controls" aria-label="Kontrol Android">
+    <div id="mobile-joystick" class="mobile-joystick" aria-label="Joystick gerak">
+      <div id="mobile-joystick-knob" class="mobile-joystick-knob"></div>
+    </div>
+
+    <div class="mobile-action-buttons">
+      <button id="mobile-run-button" class="mobile-action-button" type="button">Lari</button>
+      <button id="mobile-jump-button" class="mobile-action-button" type="button">Lompat</button>
+      <button id="mobile-talk-button" class="mobile-action-button mobile-talk-button" type="button" disabled>Tanya</button>
+      <button id="mobile-fullscreen-button" class="mobile-action-button mobile-fullscreen-button" type="button" aria-pressed="false">Layar penuh</button>
+    </div>
+
+    <div class="mobile-camera-hint">Geser layar untuk memutar kamera</div>
+  </div>
+
+  <div id="mobile-landscape-overlay" class="mobile-landscape-overlay" role="status">
+    <div class="landscape-card">
+      <div class="rotate-phone-icon" aria-hidden="true">↻</div>
+      <h2>Putar HP ke samping</h2>
+      <p>Game kampus lebih nyaman dimainkan dalam mode landscape.</p>
+    </div>
+  </div>
+
+  <!-- Canvas 3D -->
+  <canvas id="game-canvas"></canvas>
+
+</body>
+</html>
